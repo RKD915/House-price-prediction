@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🏠 House Price Prediction</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(to right, #e0eafc, #cfdef3);
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+    .card {
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .btn-primary {
+      background-color: #007bff;
+      border: none;
+    }
+    .btn-primary:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="container mt-5">
+    <div class="card p-5 mx-auto" style="max-width: 750px;">
+      <h2 class="text-center mb-4">🏠 House Price Prediction Using ANN</h2>
+      <p class="text-center text-muted mb-4">
+        Enter the property details below to predict its estimated market value.
+      </p>
+
+      <form action="/predict" method="POST">
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Area (sq.ft)</label>
+            <input type="number" name="area" class="form-control" min="500" max="10000" step="1" placeholder="e.g. 2200" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Bedrooms</label>
+            <input type="number" name="bedrooms" class="form-control" min="1" max="6" placeholder="e.g. 3" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Bathrooms</label>
+            <input type="number" name="bathrooms" class="form-control" min="1" max="5" placeholder="e.g. 2" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Stories</label>
+            <input type="number" name="stories" class="form-control" min="1" max="4" placeholder="e.g. 2" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Parking Spaces</label>
+            <input type="number" name="parking" class="form-control" min="0" max="3" placeholder="e.g. 1" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Age of Property (years)</label>
+            <input type="number" name="age" class="form-control" min="0" max="50" placeholder="e.g. 5" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Location Score (1–10)</label>
+            <input type="number" name="location_score" class="form-control" min="1" max="10" placeholder="e.g. 8" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">City Score (1–10)</label>
+            <input type="number" name="city_score" class="form-control" min="1" max="10" placeholder="e.g. 7" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Distance to City Center (km)</label>
+          <input type="number" name="distance_km" class="form-control" min="0.1" max="50" step="0.1" placeholder="e.g. 12.5" required>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-primary btn-lg mt-3">
+            🔮 Predict House Price
+          </button>
+        </div>
+      </form>
+
+      <div class="text-center mt-4">
+        <p class="text-muted">
+          Built using <b>Artificial Neural Networks</b> and <b>Flask</b> 🧠
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
